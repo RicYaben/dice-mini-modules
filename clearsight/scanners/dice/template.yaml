@@ -1,0 +1,14 @@
+clearisght.scanners.dice:
+  state:
+    id: null
+    name: null
+    output: null
+    resume: true
+  survey:
+    iterations: 1
+    delay: 0
+    prefix: null
+    join: null
+  conf:
+    fpath: null
+    mode: "map"

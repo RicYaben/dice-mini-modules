@@ -10,10 +10,9 @@ from tdigest import TDigest
 def cut(res: SearchResult, col: str, t: int, minimum: int = 0) -> int:
     digest = TDigest()
     for r in res:
-        r.update(r["col"])
+        r.update(r[col])
     thresh = digest.percentile(t)
-    if thresh < minimum:
-        thresh = minimum
+    thresh = max(thresh, minimum)
     req = digest.percentile(thresh)
     return req
 

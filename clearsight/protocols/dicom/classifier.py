@@ -5,11 +5,11 @@ from dice.shared.repository import CRepo
 
 def run(repo: CRepo, *args, **kwargs) -> None:
     q = query(Fingerprint, protocol="dicom")
-    for r in repo.search(q):
+    for r in repo.browse(q):
         repo.label(r["id"], "anonymous-association")
 
     q2 = query(Fingerprint, None, protocol="dicom", **{"data.echo.status": "Success"})
-    for r in repo.search(q2):
+    for r in repo.browse(q2):
         repo.label(r["id"], "echo-response")
 
     cfind = query(
@@ -18,7 +18,7 @@ def run(repo: CRepo, *args, **kwargs) -> None:
         protocol="dicom",
         **{"data.find.status__in": ["Success", "Pending", "Warning"]},
     )
-    for r in repo.search(cfind):
+    for r in repo.browse(cfind):
         repo.label(r["id"], "find-response")
 
 

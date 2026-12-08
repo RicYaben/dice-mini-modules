@@ -195,7 +195,7 @@ def run(repo: FRepo, *args, **kwargs) -> None:
         protocol="dicom",
         **clauses,
     )
-    for r in repo.search(q):
+    for r in repo.browse(q):
         if data := fingerprint(r):
             repo.fingerprint(r["host"], r["id"], data, protocol="dicom")
 

@@ -5,7 +5,7 @@ from dice.shared.repository import CRepo
 
 def run(repo: CRepo, *args, **kwargs) -> None:
     q = query(Fingerprint, protocol="ethernetip", **{"data.vendor_name__ne": None})
-    for r in repo.search(q):
+    for r in repo.browse(q):
         repo.label(r["id"], "anonymous-connection")
 
 

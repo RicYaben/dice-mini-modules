@@ -194,7 +194,7 @@ def run(repo: FRepo, flags: EnipFlags, logger: logging.Logger) -> None:
     q = query(
         Record, protocol="ethernetip", **{"data.ListIdentityRaw_Response__ne": None}
     )
-    for r in repo.search(q):
+    for r in repo.browse(q):
         drow = r.get("data", None)
         if not drow:
             continue
